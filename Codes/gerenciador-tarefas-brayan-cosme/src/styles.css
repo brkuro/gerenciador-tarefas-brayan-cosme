@@ -1,1 +1,47 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+
+  --color-surface-dark: #0b1120;
+  --color-card-dark: #111827;
+}
+
+@layer base {
+  body {
+    @apply bg-surface-dark text-slate-100 font-sans antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  .ds-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .ds-btn-primary {
+    @apply bg-brand-500 text-slate-950 hover:bg-brand-400 shadow-sm;
+  }
+  .ds-btn-outline {
+    @apply border border-slate-700 text-slate-200 hover:border-brand-400 hover:text-brand-400 bg-transparent;
+  }
+  .ds-btn-danger {
+    @apply border border-red-500/30 text-red-400 hover:bg-red-500/10;
+  }
+  .ds-card {
+    @apply bg-card-dark border border-slate-800 rounded-xl p-5 shadow-sm transition-all duration-200 hover:border-brand-400/40;
+  }
+  .ds-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-brand-400/15 text-brand-400 border border-brand-500/20;
+  }
+  .ds-badge-neutral {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-slate-800 text-slate-300 border border-slate-700;
+  }
+  .ds-input {
+    @apply w-full rounded-lg border border-slate-700 bg-slate-900/90 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-500/20;
+  }
+}
