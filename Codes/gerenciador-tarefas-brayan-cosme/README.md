@@ -1,59 +1,34 @@
-# GerenciadorTarefasBrayanCosme
+# ⚡ Semana 05 — Angular Pt. 1 (Gerenciador de Tarefas v1)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.33.
+Desenvolvimento da primeira versão do **TaskFlow** (Gerenciador de Tarefas) utilizando **Angular Standalone** e **Tailwind CSS v4**, referente à quinta semana da Capacitação Desktop da Asimov Jr.
 
-## Development server
+---
 
-To start a local development server, run:
+## 📌 O que foi feito
 
-```bash
-ng serve
-```
+- **Arquitetura Standalone Modular:** Criação de 4 componentes reutilizáveis com responsabilidade única (`HeaderComponent`, `TaskFormComponent`, `TaskFilterComponent` e `TaskItemComponent`) e 2 páginas roteadas (`TaskListComponent` e `TaskDetailComponent`).
+- **Roteamento Dinâmico:** Configuração de rotas em `app.routes.ts` para navegação entre a listagem principal (`/`) e a visualização individual de cada tarefa (`/tarefa/:id`) via `ActivatedRoute` e `RouterLink`.
+- **Comunicação entre Componentes:** Uso de `@Input()` para passagem de dados aos cards e barra de filtros, e `@Output()` (`EventEmitter`) para emissão de eventos de criação, conclusão, remoção e alteração de filtro.
+- **Data Binding e Control Flow Moderno:** Aplicação de interpolação (`{{ }}`), property binding (`[class]`, `[disabled]`), event binding (`(click)`, `(ngSubmit)`), two-way data binding (`[(ngModel)]`) e blocos nativos `@if` e `@for`.
+- **Pipes Nativos e Customizados:** Formatação de data de criação com `DatePipe` (`date: 'dd/MM/yyyy HH:mm'`) e criação do pipe customizado `PriorityLabelPipe` para exibição visual dos níveis de prioridade.
+- **Reaproveitamento do Design System (`Brkuro UI`):** Integração do Tailwind CSS v4 com tokens próprios (`brand`, `surface-dark`, `card-dark`) e componentes estilizados (`.ds-btn`, `.ds-card`, `.ds-input`, `.ds-badge`) criados na Semana 4.
+- **Desafios Bônus Concluídos:**
+  - ⚡ **Estado Reativo com Signals:** Gerenciamento do estado em memória utilizando `signal()` e derivação automática da lista filtrada e contador de progresso via `computed()`.
+  - 🔍 **Filtro por Status:** Filtragem dinâmica entre tarefas *Todas*, *Pendentes* e *Concluídas*.
+  - 🏷️ **Pipe Customizado (`priorityLabel`):** Transformação tipada das prioridades (`baixa`, `media`, `alta`) em badges formatados.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 💡 Visão Única (Diferencial)
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Como diferencial arquitetural e visual, integrei diretamente o **Brkuro UI** (Design System desenvolvido na Semana 4) à arquitetura reativa do Angular. Em vez de duplicar lógica de filtragem e contagem nos componentes, centralizei o estado da aplicação com **Angular Signals (`signal` e `computed`)** em `src/app/state/task.store.ts`, permitindo que tanto a lista principal quanto a rota de detalhes (`/tarefa/:id`) reajam instantaneamente às alterações sem mutação direta de arrays e preparando o terreno para a migração para Services na Semana 6.
 
-```bash
-ng generate component component-name
-```
+---
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## 🛠️ Como Rodar Localmente
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Clone o repositório e acesse a branch da semana:
+   ```bash
+   git clone [https://github.com/brkuro/gerenciador-tarefas-brayan-cosme.git](https://github.com/brkuro/gerenciador-tarefas-brayan-cosme.git)
+   cd gerenciador-tarefas-brayan-cosme
+   git checkout semana-05-angular
