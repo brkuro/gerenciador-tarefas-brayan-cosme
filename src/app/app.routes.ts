@@ -1,9 +1,22 @@
 import { Routes } from '@angular/router';
-import { TaskListComponent } from './pages/task-list/task-list.component';
+import { taskExistsGuard } from './guards/task-exists.guard';
 import { TaskDetailComponent } from './pages/task-detail/task-detail.component';
+import { TaskListComponent } from './pages/task-list/task-list.component';
 
 export const routes: Routes = [
-  { path: '', component: TaskListComponent, title: 'TaskFlow — Gerenciador de Tarefas' },
-  { path: 'tarefa/:id', component: TaskDetailComponent, title: 'Detalhes da Tarefa — TaskFlow' },
-  { path: '**', redirectTo: '' }
+  {
+    path: '',
+    component: TaskListComponent,
+    title: 'TaskFlow — Minhas Tarefas',
+  },
+  {
+    path: 'tarefa/:id',
+    component: TaskDetailComponent,
+    canActivate: [taskExistsGuard],
+    title: 'TaskFlow — Detalhes da Tarefa',
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
 ];
