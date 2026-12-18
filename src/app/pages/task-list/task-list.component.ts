@@ -27,10 +27,32 @@ import { TaskFilter, TaskService } from '../../services/task.service';
 
       <app-task-form (taskCreated)="onTaskCreated($event)" />
 
-      <app-task-filter
-        [currentFilter]="taskService.filter()"
-        (filterChange)="onFilterChange($event)"
-      />
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+  <app-task-filter
+    [currentFilter]="taskService.filter()"
+    (filterChange)="onFilterChange($event)"
+  />
+
+  <button
+    type="button"
+    (click)="taskService.importFromApi(5)"
+    [disabled]="taskService.isLoading()"
+    class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 disabled:opacity-50 text-xs font-medium text-slate-200 transition"
+  >
+    @if (taskService.isLoading()) {
+      Importando...
+    } @else {
+      ↓ Importar 5 tarefas (API)
+    }
+  </button>
+</div>
+
+@if (taskService.apiError(); as error) {
+  <div class="p-3 rounded-lg bg-rose-500/10 border border-rose-500/40 text-xs text-rose-300">
+    {{ error }}
+  </div>
+}
 
       <section class="space-y-3">
         @for (task of taskService.filteredTasks(); track task.id) {
