@@ -1,14 +1,8 @@
-import { Component } from '@angular/core';
-import { Task, TaskFilterStatus } from '../../models/task.model';
-import { TaskFormComponent } from '../../components/task-form/task-form.component';
+import { Component, inject } from '@angular/core';
 import { TaskFilterComponent } from '../../components/task-filter/task-filter.component';
+import { CreateTaskPayload, TaskFormComponent } from '../../components/task-form/task-form.component';
 import { TaskItemComponent } from '../../components/task-item/task-item.component';
-import {
-  completedCountSignal,
-  filterSignal,
-  filteredTasksSignal,
-  tasksSignal
-} from '../../state/task.store';
+import { TaskFilter, TaskService } from '../../services/task.service';
 
 @Component({
   selector: 'app-task-list',
@@ -16,65 +10,58 @@ import {
   imports: [TaskFormComponent, TaskFilterComponent, TaskItemComponent],
   template: `
     <div class="space-y-6">
-      <div class="space-y-1">
-        <h1 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Gerenciador de Tarefas</h1>
-        <p class="text-sm text-slate-400">Organize suas entregas acadêmicas e da Asimov Jr. com reatividade via Signals.</p>
-      </div>
+      <section class="grid grid-cols-3 gap-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Total</p>
+          <p class="text-2xl font-bold text-slate-100">{{ taskService.totalCount() }}</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Pendentes</p>
+          <p class="text-2xl font-bold text-amber-400">{{ taskService.pendingCount() }}</p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4">
+          <p class="text-xs text-slate-400">Concluídas</p>
+          <p class="text-2xl font-bold text-emerald-400">{{ taskService.completedCount() }}</p>
+        </div>
+      </section>
 
-      <app-task-form (taskCreated)="addTask($event)" />
+      <app-task-form (taskCreated)="onTaskCreated($event)" />
 
       <app-task-filter
-        [currentFilter]="currentFilter()"
-        [totalCount]="allTasks().length"
-        [completedCount]="completedCount()"
-        (filterChange)="setFilter($event)"
+        [currentFilter]="taskService.filter()"
+        (filterChange)="onFilterChange($event)"
       />
 
-      <section class="space-y-3" aria-label="Lista de Tarefas">
-        @if (filteredTasks().length === 0) {
-          <div class="ds-card text-center py-10 border-dashed">
-            <p class="text-slate-400 text-sm">Nenhuma tarefa encontrada para este filtro.</p>
+      <section class="space-y-3">
+        @for (task of taskService.filteredTasks(); track task.id) {
+          <app-task-item
+            [task]="task"
+            [overdue]="taskService.isOverdue(task)"
+            (toggle)="taskService.toggleTask($event)"
+            (remove)="taskService.deleteTask($event)"
+          />
+        } @empty {
+          <div class="text-center py-10 border border-dashed border-slate-800 rounded-xl text-slate-500 text-sm">
+            Nenhuma tarefa encontrada para este filtro.
           </div>
-        } @else {
-          @for (task of filteredTasks(); track task.id) {
-            <app-task-item
-              [task]="task"
-              (toggleComplete)="toggleTask($event)"
-              (deleteTask)="removeTask($event)"
-            />
-          }
         }
       </section>
     </div>
-  `
+  `,
 })
 export class TaskListComponent {
-  allTasks = tasksSignal;
-  currentFilter = filterSignal;
-  filteredTasks = filteredTasksSignal;
-  completedCount = completedCountSignal;
+  protected readonly taskService = inject(TaskService);
 
-  addTask(newTaskData: Omit<Task, 'id' | 'completed' | 'createdAt'>): void {
-    const newTask: Task = {
-      ...newTaskData,
-      id: Date.now(),
-      completed: false,
-      createdAt: new Date()
-    };
-    this.allTasks.update(tasks => [newTask, ...tasks]);
-  }
-
-  toggleTask(id: number): void {
-    this.allTasks.update(tasks =>
-      tasks.map(task => (task.id === id ? { ...task, completed: !task.completed } : task))
+  onTaskCreated(payload: CreateTaskPayload): void {
+    this.taskService.addTask(
+      payload.title,
+      payload.description,
+      payload.priority,
+      payload.dueDate
     );
   }
 
-  removeTask(id: number): void {
-    this.allTasks.update(tasks => tasks.filter(task => task.id !== id));
-  }
-
-  setFilter(status: TaskFilterStatus): void {
-    this.currentFilter.set(status);
+  onFilterChange(filter: TaskFilter): void {
+    this.taskService.setFilter(filter);
   }
 }

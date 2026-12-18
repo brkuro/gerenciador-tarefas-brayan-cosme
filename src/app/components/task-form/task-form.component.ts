@@ -1,39 +1,50 @@
-import { Component, EventEmitter, Output } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Task, TaskPriority } from '../../models/task.model';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TaskPriority } from '../../models/task.model';
+
+export interface CreateTaskPayload {
+  title: string;
+  description: string;
+  priority: TaskPriority;
+  dueDate?: string;
+}
 
 @Component({
   selector: 'app-task-form',
   standalone: true,
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   template: `
-    <form (ngSubmit)="onSubmit()" class="ds-card space-y-4">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h2 class="text-lg font-semibold text-white">Nova Tarefa</h2>
-        <span class="ds-badge">Signals + Two-Way Binding</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="sm:col-span-2">
-          <label for="task-title" class="block text-xs font-mono text-slate-400 uppercase mb-1.5">
-            Título da Tarefa *
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4"
+    >
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 space-y-1">
+          <label for="title" class="block text-sm font-medium text-slate-300">
+            Título da tarefa *
           </label>
           <input
-            id="task-title"
-            name="title"
+            id="title"
             type="text"
-            [(ngModel)]="title"
-            required
-            placeholder="Ex: Estudar Signals e Rotas no Angular..."
-            class="ds-input"
+            formControlName="title"
+            placeholder="Ex: Estudar RxJS e HttpClient"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
           />
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <p class="text-xs text-rose-400">Informe um título com pelo menos 3 caracteres.</p>
+          }
         </div>
 
-        <div>
-          <label for="task-priority" class="block text-xs font-mono text-slate-400 uppercase mb-1.5">
+        <div class="space-y-1">
+          <label for="priority" class="block text-sm font-medium text-slate-300">
             Prioridade
           </label>
-          <select id="task-priority" name="priority" [(ngModel)]="priority" class="ds-input">
+          <select
+            id="priority"
+            formControlName="priority"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+          >
             <option value="baixa">Baixa</option>
             <option value="media">Média</option>
             <option value="alta">Alta</option>
@@ -41,46 +52,76 @@ import { Task, TaskPriority } from '../../models/task.model';
         </div>
       </div>
 
-      <div>
-        <label for="task-desc" class="block text-xs font-mono text-slate-400 uppercase mb-1.5">
-          Descrição / Detalhes
-        </label>
-        <textarea
-          id="task-desc"
-          name="description"
-          rows="2"
-          [(ngModel)]="description"
-          placeholder="Adicione observações, links ou critérios de conclusão..."
-          class="ds-input"
-        ></textarea>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 space-y-1">
+          <label for="description" class="block text-sm font-medium text-slate-300">
+            Descrição
+          </label>
+          <input
+            id="description"
+            type="text"
+            formControlName="description"
+            placeholder="Detalhes opcionais sobre a tarefa..."
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+
+        <div class="space-y-1">
+          <label for="dueDate" class="block text-sm font-medium text-slate-300">
+            Prazo (opcional)
+          </label>
+          <input
+            id="dueDate"
+            type="date"
+            formControlName="dueDate"
+            class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
       </div>
 
       <div class="flex justify-end">
-        <button type="submit" [disabled]="!title.trim()" class="ds-btn ds-btn-primary">
-          + Adicionar Tarefa
+        <button
+          type="submit"
+          [disabled]="form.invalid"
+          class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-sm font-medium text-white transition"
+        >
+          Adicionar tarefa
         </button>
       </div>
     </form>
-  `
+  `,
 })
 export class TaskFormComponent {
-  @Output() taskCreated = new EventEmitter<Omit<Task, 'id' | 'completed' | 'createdAt'>>();
+  private readonly fb = inject(FormBuilder);
 
-  title = '';
-  description = '';
-  priority: TaskPriority = 'media';
+  @Output() taskCreated = new EventEmitter<CreateTaskPayload>();
+
+  readonly form = this.fb.nonNullable.group({
+    title: ['', [Validators.required, Validators.minLength(3)]],
+    description: [''],
+    priority: ['media' as TaskPriority, [Validators.required]],
+    dueDate: [''],
+  });
 
   onSubmit(): void {
-    if (!this.title.trim()) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return;
+    }
 
+    const { title, description, priority, dueDate } = this.form.getRawValue();
     this.taskCreated.emit({
-      title: this.title.trim(),
-      description: this.description.trim() || 'Sem descrição adicional.',
-      priority: this.priority
+      title,
+      description,
+      priority,
+      dueDate: dueDate || undefined,
     });
 
-    this.title = '';
-    this.description = '';
-    this.priority = 'media';
+    this.form.reset({
+      title: '',
+      description: '',
+      priority: 'media',
+      dueDate: '',
+    });
   }
 }
