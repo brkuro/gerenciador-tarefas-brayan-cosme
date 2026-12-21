@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { TaskFilterComponent } from '../../components/task-filter/task-filter.component';
 import { CreateTaskPayload, TaskFormComponent } from '../../components/task-form/task-form.component';
 import { TaskItemComponent } from '../../components/task-item/task-item.component';
-import { TaskFilter, TaskService } from '../../services/task.service';
+import { TaskFilter, TaskService } from '../../../models/task.service';
 
 @Component({
   selector: 'app-task-list',

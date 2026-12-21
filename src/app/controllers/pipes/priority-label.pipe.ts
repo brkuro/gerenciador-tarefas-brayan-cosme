@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { TaskPriority } from '../models/task.model';
+import { TaskPriority } from '../../models/task.model';
 
 @Pipe({
   name: 'priorityLabel',

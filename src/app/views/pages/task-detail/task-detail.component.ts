@@ -1,8 +1,8 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { PriorityLabelPipe } from '../../pipes/priority-label.pipe';
-import { TaskService } from '../../services/task.service';
+import { PriorityLabelPipe } from '../../../controllers/pipes/priority-label.pipe';
+import { TaskService } from '../../../models/task.service';
 
 @Component({
   selector: 'app-task-detail',

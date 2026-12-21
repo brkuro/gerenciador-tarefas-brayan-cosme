@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
-import { taskExistsGuard } from './guards/task-exists.guard';
-import { TaskDetailComponent } from './pages/task-detail/task-detail.component';
-import { TaskListComponent } from './pages/task-list/task-list.component';
+import { taskExistsGuard } from './controllers/guards/task-exists.guard';
+import { TaskDetailComponent } from './views/pages/task-detail/task-detail.component';
+import { TaskListComponent } from './views/pages/task-list/task-list.component';
 
 export const routes: Routes = [
   {

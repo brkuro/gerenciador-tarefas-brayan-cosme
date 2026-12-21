@@ -1,6 +1,5 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { TaskFilterStatus } from '../../models/task.model';
-
+import { TaskFilterStatus } from '../../../models/task.model';
 @Component({
   selector: 'app-task-filter',
   standalone: true,

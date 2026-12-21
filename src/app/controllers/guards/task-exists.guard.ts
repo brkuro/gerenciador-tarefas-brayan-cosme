@@ -1,6 +1,6 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
-import { TaskService } from '../services/task.service';
+import { TaskService } from '../../models/task.service';
 
 export const taskExistsGuard: CanActivateFn = (route) => {
   const taskService = inject(TaskService);

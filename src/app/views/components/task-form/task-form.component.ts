@@ -1,7 +1,6 @@
 import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TaskPriority } from '../../models/task.model';
-
+import { TaskPriority } from '../../../models/task.model';
 export interface CreateTaskPayload {
   title: string;
   description: string;

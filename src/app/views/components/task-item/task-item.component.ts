@@ -1,8 +1,8 @@
 import { DatePipe } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Task } from '../../models/task.model';
-import { PriorityLabelPipe } from '../../pipes/priority-label.pipe';
+import { Task } from '../../../models/task.model';
+import { PriorityLabelPipe } from '../../../controllers/pipes/priority-label.pipe';
 
 @Component({
   selector: 'app-task-item',
