@@ -33,15 +33,30 @@ Aplicação web desenvolvida como parte da **Capacitação Desktop da Asimov Jr.
 
 ---
 
-## 📂 Estrutura do Projeto
+## 📂 Estrutura do Projeto (MVC adaptado para Angular)
 
 ```text
 src/app/
-├── components/       # Header, TaskForm (Reactive), TaskFilter e TaskItem
-├── guards/           # taskExistsGuard (CanActivateFn)
-├── models/           # Interfaces e tipos (Task, TaskPriority, TaskFilterStatus)
-├── pages/            # TaskList (/) e TaskDetail (/tarefa/:id)
-├── pipes/            # PriorityLabelPipe
-├── services/         # TaskService (DI, Signals, localStorage e HttpClient)
-├── app.config.ts     # Configuração global (Router e provideHttpClient)
-└── app.routes.ts     # Definição de rotas e proteção por Guard
+├── models/                       # M — Model (dados, contratos e estado)
+│   ├── task.model.ts             # Interfaces e tipos (Task, TaskPriority, TaskFilterStatus)
+│   └── task.service.ts           # TaskService (DI, Signals, localStorage e HttpClient)
+│
+├── views/                        # V — View (páginas e componentes de interface)
+│   ├── components/
+│   │   ├── header/               # Cabeçalho da aplicação
+│   │   ├── task-filter/          # Filtros (Todas, Pendentes e Concluídas)
+│   │   ├── task-form/            # Formulário reativo (ReactiveFormsModule + prazo)
+│   │   └── task-item/            # Card individual de tarefa
+│   └── pages/
+│       ├── task-detail/          # Página de detalhes (/tarefa/:id)
+│       └── task-list/            # Página principal (/)
+│
+├── controllers/                  # C — Controller (orquestração, guards e pipes)
+│   ├── guards/
+│   │   └── task-exists.guard.ts  # Proteção da rota /tarefa/:id (CanActivateFn)
+│   └── pipes/
+│       └── priority-label.pipe.ts# Formatação de exibição das prioridades
+│
+├── app.config.ts                 # Configuração global (Router e provideHttpClient)
+├── app.routes.ts                 # Definição de rotas e proteção por Guard
+└── app.ts                        # Componente raiz (Standalone)
