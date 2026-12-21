@@ -33,30 +33,30 @@ Aplicação web desenvolvida como parte da **Capacitação Desktop da Asimov Jr.
 
 ---
 
-## 📂 Estrutura do Projeto (MVC adaptado para Angular)
+## 📂 Estrutura do Projeto 
 
 ```text
 src/app/
-├── models/                       # M — Model (dados, contratos e estado)
-│   ├── task.model.ts             # Interfaces e tipos (Task, TaskPriority, TaskFilterStatus)
-│   └── task.service.ts           # TaskService (DI, Signals, localStorage e HttpClient)
+├── models/                       
+│   ├── task.model.ts            
+│   └── task.service.ts           
 │
-├── views/                        # V — View (páginas e componentes de interface)
+├── views/                        
 │   ├── components/
-│   │   ├── header/               # Cabeçalho da aplicação
-│   │   ├── task-filter/          # Filtros (Todas, Pendentes e Concluídas)
-│   │   ├── task-form/            # Formulário reativo (ReactiveFormsModule + prazo)
-│   │   └── task-item/            # Card individual de tarefa
+│   │   ├── header/               
+│   │   ├── task-filter/          
+│   │   ├── task-form/            
+│   │   └── task-item/            
 │   └── pages/
-│       ├── task-detail/          # Página de detalhes (/tarefa/:id)
-│       └── task-list/            # Página principal (/)
+│       ├── task-detail/          
+│       └── task-list/            
 │
-├── controllers/                  # C — Controller (orquestração, guards e pipes)
+├── controllers/                  
 │   ├── guards/
-│   │   └── task-exists.guard.ts  # Proteção da rota /tarefa/:id (CanActivateFn)
+│   │   └── task-exists.guard.ts  
 │   └── pipes/
-│       └── priority-label.pipe.ts# Formatação de exibição das prioridades
+│       └── priority-label.pipe.ts
 │
-├── app.config.ts                 # Configuração global (Router e provideHttpClient)
-├── app.routes.ts                 # Definição de rotas e proteção por Guard
-└── app.ts                        # Componente raiz (Standalone)
+├── app.config.ts                 
+├── app.routes.ts                 
+└── app.ts                        
