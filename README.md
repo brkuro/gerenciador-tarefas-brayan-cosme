@@ -1,34 +1,62 @@
-# ⚡ Semana 05 — Angular Pt. 1 (Gerenciador de Tarefas v1)
+# TaskFlow — Gerenciador de Tarefas (Angular Standalone)
 
-Desenvolvimento da primeira versão do **TaskFlow** (Gerenciador de Tarefas) utilizando **Angular Standalone** e **Tailwind CSS v4**, referente à quinta semana da Capacitação Desktop da Asimov Jr.
-
----
-
-## 📌 O que foi feito
-
-- **Arquitetura Standalone Modular:** Criação de 4 componentes reutilizáveis com responsabilidade única (`HeaderComponent`, `TaskFormComponent`, `TaskFilterComponent` e `TaskItemComponent`) e 2 páginas roteadas (`TaskListComponent` e `TaskDetailComponent`).
-- **Roteamento Dinâmico:** Configuração de rotas em `app.routes.ts` para navegação entre a listagem principal (`/`) e a visualização individual de cada tarefa (`/tarefa/:id`) via `ActivatedRoute` e `RouterLink`.
-- **Comunicação entre Componentes:** Uso de `@Input()` para passagem de dados aos cards e barra de filtros, e `@Output()` (`EventEmitter`) para emissão de eventos de criação, conclusão, remoção e alteração de filtro.
-- **Data Binding e Control Flow Moderno:** Aplicação de interpolação (`{{ }}`), property binding (`[class]`, `[disabled]`), event binding (`(click)`, `(ngSubmit)`), two-way data binding (`[(ngModel)]`) e blocos nativos `@if` e `@for`.
-- **Pipes Nativos e Customizados:** Formatação de data de criação com `DatePipe` (`date: 'dd/MM/yyyy HH:mm'`) e criação do pipe customizado `PriorityLabelPipe` para exibição visual dos níveis de prioridade.
-- **Reaproveitamento do Design System (`Brkuro UI`):** Integração do Tailwind CSS v4 com tokens próprios (`brand`, `surface-dark`, `card-dark`) e componentes estilizados (`.ds-btn`, `.ds-card`, `.ds-input`, `.ds-badge`) criados na Semana 4.
-- **Desafios Bônus Concluídos:**
-  - ⚡ **Estado Reativo com Signals:** Gerenciamento do estado em memória utilizando `signal()` e derivação automática da lista filtrada e contador de progresso via `computed()`.
-  - 🔍 **Filtro por Status:** Filtragem dinâmica entre tarefas *Todas*, *Pendentes* e *Concluídas*.
-  - 🏷️ **Pipe Customizado (`priorityLabel`):** Transformação tipada das prioridades (`baixa`, `media`, `alta`) em badges formatados.
+Aplicação web desenvolvida como parte da **Capacitação Desktop da Asimov Jr. (UNIFEI)**, evoluindo de um protótipo em memória (Semana 05) para uma arquitetura profissional com **Injeção de Dependência, persistência local, formulários reativos, proteção de rotas e consumo de API externa** (Semana 06).
 
 ---
 
-## 💡 Visão Única (Diferencial)
+## 🚀 Funcionalidades
 
-Como diferencial arquitetural e visual, integrei diretamente o **Brkuro UI** (Design System desenvolvido na Semana 4) à arquitetura reativa do Angular. Em vez de duplicar lógica de filtragem e contagem nos componentes, centralizei o estado da aplicação com **Angular Signals (`signal` e `computed`)** em `src/app/state/task.store.ts`, permitindo que tanto a lista principal quanto a rota de detalhes (`/tarefa/:id`) reajam instantaneamente às alterações sem mutação direta de arrays e preparando o terreno para a migração para Services na Semana 6.
+### v1 — Semana 05 (Angular Pt. 1)
+- **Arquitetura Standalone:** Projeto modularizado sem `NgModule`, utilizando o *Control Flow* moderno (`@if`, `@else`, `@for`).
+- **Gerenciamento de Tarefas:** Criação, listagem, marcação de conclusão, exclusão e filtro dinâmico (*Todas*, *Pendentes* e *Concluídas*).
+- **Roteamento Dinâmico:** Navegação entre a tela principal (`/`) e a página de detalhes (`/tarefa/:id`).
+- **Pipe Customizado:** `priorityLabel` para formatação visual das prioridades (*Baixa*, *Média* e *Alta*).
+- **Estilização:** Interface responsiva construída com **Tailwind CSS v4**.
+
+### v2 — Semana 06 (Angular Pt. 2)
+- **`TaskService` com Injeção de Dependência (`@Injectable`):** Migração do estado antigo (`task.store.ts`) para um serviço centralizado com **Angular Signals** (`signal` e `computed`).
+- **Persistência Automática (`localStorage`):** Sincronização reativa via `effect()` para manter tarefas e prazos salvos após recarregar a página (`F5`), com reconversão segura de strings ISO para objetos `Date`.
+- **Formulários Reativos (`ReactiveFormsModule`):** `TaskFormComponent` refatorado com `FormBuilder`, `FormGroup` e `Validators` (título obrigatório com mínimo de 3 caracteres e mensagens de erro).
+- **Prazo das Tarefas (`dueDate`):** Campo opcional de data de vencimento no cadastro, listagem e tela de detalhes, com destaque visual automático para tarefas **atrasadas**.
+- **Proteção de Rotas (`CanActivateFn`):** Guard funcional `taskExistsGuard` que intercepta acessos a IDs inexistentes em `/tarefa/:id` e redireciona automaticamente para `/`.
+- **Consumo de API Externa (`HttpClient`):** Configuração de `provideHttpClient()` no `app.config.ts` e método `importFromApi()` integrado à **JSONPlaceholder API** com `firstValueFrom`, controle de `isLoading`, tratamento de erro (`apiError`) e prevenção de duplicatas via `Set`.
 
 ---
 
-## 🛠️ Como Rodar Localmente
+## 🛠️ Tecnologias Utilizadas
 
-1. Clone o repositório e acesse a branch da semana:
-   ```bash
-   git clone [https://github.com/brkuro/gerenciador-tarefas-brayan-cosme.git](https://github.com/brkuro/gerenciador-tarefas-brayan-cosme.git)
-   cd gerenciador-tarefas-brayan-cosme
-   git checkout semana-05-angular
+- **Angular** (Standalone Components, Signals, Reactive Forms, Router Guards, HttpClient)
+- **TypeScript**
+- **RxJS** (`firstValueFrom`)
+- **Tailwind CSS v4**
+- **JSONPlaceholder API** (mock público para validação de requisições HTTP)
+
+---
+
+## 📂 Estrutura do Projeto 
+
+```text
+src/app/
+├── models/                       
+│   ├── task.model.ts            
+│   └── task.service.ts           
+│
+├── views/                        
+│   ├── components/
+│   │   ├── header/               
+│   │   ├── task-filter/          
+│   │   ├── task-form/            
+│   │   └── task-item/            
+│   └── pages/
+│       ├── task-detail/          
+│       └── task-list/            
+│
+├── controllers/                  
+│   ├── guards/
+│   │   └── task-exists.guard.ts  
+│   └── pipes/
+│       └── priority-label.pipe.ts
+│
+├── app.config.ts                 
+├── app.routes.ts                 
+└── app.ts                        

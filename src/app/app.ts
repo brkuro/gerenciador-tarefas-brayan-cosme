@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { HeaderComponent } from './components/header/header.component';
+import { HeaderComponent } from './views/components/header/header.component';
 
 @Component({
   selector: 'app-root',
@@ -13,7 +13,7 @@ import { HeaderComponent } from './components/header/header.component';
         <router-outlet />
       </main>
       <footer class="border-t border-slate-800 py-5 text-center text-xs font-mono text-slate-500">
-        TaskFlow v1 • Capacitação Desktop Asimov Jr. (Semana 05 — Angular)
+        TaskFlow v2 • Capacitação Desktop Asimov Jr. (Semana 06 — Angular)
       </footer>
     </div>
   `
